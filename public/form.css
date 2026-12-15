@@ -53,9 +53,17 @@ body {
   display: none;
 }
 
+.sd-body__navigation .sd-action-bar__item,
+.sd-body__navigation .sd-action--primary,
+.sd-root-modern--mobile .sd-body__navigation .sd-action--primary {
+  flex-grow: 0;
+  width: auto;
+}
+
 .sd-action--primary {
-  min-height: 3.25rem;
-  padding: 0.85rem 1.35rem;
+  align-self: flex-start;
+  min-height: 0;
+  padding: 0.65rem 1.15rem;
   border: 2px solid transparent;
   border-radius: 2px;
   font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
