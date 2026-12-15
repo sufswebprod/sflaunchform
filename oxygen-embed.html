@@ -1,0 +1,22 @@
+<iframe
+  id="sf-support-frame"
+  src="https://REPLACE_WITH_WORKER_URL/"
+  title="Step Further support request"
+  style="width:100%;border:0;display:block;min-height:480px"
+></iframe>
+<script>
+(function () {
+  var frame = document.getElementById("sf-support-frame");
+  var allowed = {
+    "https://REPLACE_WITH_WORKER_ORIGIN": true
+  };
+
+  window.addEventListener("message", function (event) {
+    if (!allowed[event.origin]) return;
+    if (!event.data || event.data.type !== "sf-form-height") return;
+    var height = Number(event.data.height);
+    if (!height || height < 240 || height > 8000) return;
+    frame.style.height = Math.ceil(height) + "px";
+  });
+})();
+</script>
