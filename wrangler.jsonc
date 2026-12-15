@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sflaunchform",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/ticket"]
+  },
+  "ratelimits": [
+    {
+      "name": "TICKET_LIMITER",
+      "namespace_id": "87014",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "ZENDESK_SUBDOMAIN": "REPLACE_WITH_SUBDOMAIN",
+    "ZENDESK_API_EMAIL": "REPLACE_WITH_AGENT_EMAIL",
+    "FORM_TIMEZONE": "America/New_York",
+    "ENFORCE_WINDOW": "true",
+    "WINDOW_START": "2027-01-01",
+    "WINDOW_END": "2027-01-03"
+  },
+  "secrets": {
+    "required": ["TURNSTILE_SECRET_KEY", "ZENDESK_API_TOKEN"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
