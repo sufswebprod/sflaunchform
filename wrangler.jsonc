@@ -28,9 +28,6 @@
     "WINDOW_END": "2027-01-03",
     "TURNSTILE_ENABLED": "false"
   },
-  "secrets": {
-    "required": ["ZENDESK_API_TOKEN"]
-  },
   "observability": {
     "enabled": true,
     "logs": {
