@@ -25,10 +25,11 @@
     "FORM_TIMEZONE": "America/New_York",
     "ENFORCE_WINDOW": "true",
     "WINDOW_START": "2027-01-01",
-    "WINDOW_END": "2027-01-03"
+    "WINDOW_END": "2027-01-03",
+    "TURNSTILE_ENABLED": "false"
   },
   "secrets": {
-    "required": ["TURNSTILE_SECRET_KEY", "ZENDESK_API_TOKEN"]
+    "required": ["ZENDESK_API_TOKEN"]
   },
   "observability": {
     "enabled": true,

@@ -38,8 +38,13 @@ function respond(request, started, status, body, details) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
+function turnstileEnabled(env) {
+  return env.TURNSTILE_ENABLED === "true";
+}
+
 function configProblem(env) {
-  if (!env.TURNSTILE_SECRET_KEY || !env.ZENDESK_API_TOKEN) return "secrets";
+  if (!env.ZENDESK_API_TOKEN) return "secrets";
+  if (turnstileEnabled(env) && !env.TURNSTILE_SECRET_KEY) return "secrets";
   if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(env.ZENDESK_SUBDOMAIN || "")) {
     return "subdomain";
   }
@@ -213,35 +218,37 @@ export default {
       });
     }
 
-    const token = typeof input["cf-turnstile-response"] === "string" ? input["cf-turnstile-response"] : "";
-    if (!token || token.length > MAX_TURNSTILE_TOKEN) {
-      return respond(request, started, 400, { ok: false, error: "verify" }, {
-        outcome: "verify",
-        ...context
-      });
-    }
-
-    let turnstile;
-    try {
-      turnstile = await verifyTurnstile(env, token, request.headers.get("cf-connecting-ip"));
-    } catch {
-      return respond(request, started, 503, { ok: false, error: "unavailable" }, {
-        outcome: "unavailable",
-        ...context
-      });
-    }
-    if (!turnstile.ok) {
-      return respond(
-        request,
-        started,
-        turnstile.unavailable ? 503 : 400,
-        { ok: false, error: turnstile.unavailable ? "unavailable" : "verify" },
-        {
-          outcome: turnstile.unavailable ? "unavailable" : "verify",
-          turnstile_errors: turnstile.errors,
+    if (turnstileEnabled(env)) {
+      const token = typeof input["cf-turnstile-response"] === "string" ? input["cf-turnstile-response"] : "";
+      if (!token || token.length > MAX_TURNSTILE_TOKEN) {
+        return respond(request, started, 400, { ok: false, error: "verify" }, {
+          outcome: "verify",
           ...context
-        }
-      );
+        });
+      }
+
+      let turnstile;
+      try {
+        turnstile = await verifyTurnstile(env, token, request.headers.get("cf-connecting-ip"));
+      } catch {
+        return respond(request, started, 503, { ok: false, error: "unavailable" }, {
+          outcome: "unavailable",
+          ...context
+        });
+      }
+      if (!turnstile.ok) {
+        return respond(
+          request,
+          started,
+          turnstile.unavailable ? 503 : 400,
+          { ok: false, error: turnstile.unavailable ? "unavailable" : "verify" },
+          {
+            outcome: turnstile.unavailable ? "unavailable" : "verify",
+            turnstile_errors: turnstile.errors,
+            ...context
+          }
+        );
+      }
     }
 
     const bytes = new Uint8Array(8);
