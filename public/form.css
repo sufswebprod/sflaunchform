@@ -49,6 +49,10 @@ body {
   color: #e31837;
 }
 
+.sd-formbox__character-counter {
+  display: none;
+}
+
 .sd-action--primary {
   min-height: 3.25rem;
   padding: 0.85rem 1.35rem;

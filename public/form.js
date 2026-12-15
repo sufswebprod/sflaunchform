@@ -115,6 +115,8 @@ const surveyJson = {
   ]
 };
 
+Survey.settings.showMaxLengthIndicator = false;
+
 const survey = new Survey.Model(surveyJson);
 survey.focusFirstQuestionAutomatic = false;
 survey.applyTheme({
