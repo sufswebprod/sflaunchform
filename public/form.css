@@ -12,6 +12,11 @@ body {
   padding: 4px 0 8px;
 }
 
+.sd-root-modern {
+  --sjs2-color-utility-surface-survey: #fff;
+  background-color: #fff;
+}
+
 .sd-root-modern .sv-header__title .sd-title {
   color: #19284d;
   font-family: "Open Sans", sans-serif;

@@ -119,6 +119,7 @@ const survey = new Survey.Model(surveyJson);
 survey.focusFirstQuestionAutomatic = false;
 survey.applyTheme({
   cssVariables: {
+    "--sjs2-color-utility-surface-survey": "#ffffff",
     "--sjs2-base-unit-radius": "2px",
     "--sjs2-typography-font-family-text": "Arial, \"Helvetica Neue\", Helvetica, sans-serif",
     "--sjs2-color-fg-basic-primary": "#222b40",
