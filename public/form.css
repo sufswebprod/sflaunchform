@@ -21,13 +21,22 @@ body {
   display: none;
 }
 
-.sf-embedded .sd-root-modern .sd-body.sd-body--static,
-.sf-embedded .sd-root-modern .sd-body.sd-body--responsive,
+.sf-embedded .sd-root-modern,
+.sf-embedded .sd-root-modern .sd-container-modern,
+.sf-embedded .sd-root-modern .sd-body,
+.sf-embedded .sd-root-modern .sd-body__page,
+.sf-embedded .sd-root-modern .sd-page,
+.sf-embedded .sd-root-modern .sd-row,
+.sf-embedded .sd-root-modern .sd-question,
+.sf-embedded .sd-root-modern .sd-question__content,
+.sf-embedded .sd-root-modern .sd-formbox,
+.sf-embedded .sd-root-modern .sd-formbox__input,
 .sf-embedded .sd-root-modern .sd-dropdown,
 .sf-embedded .sd-root-modern .sd-comment,
-.sf-embedded .sd-root-modern .sd-text {
-  width: 100%;
-  max-width: none;
+.sf-embedded .sd-root-modern .sd-selectbase {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
 }
 
 .sf-embedded .sd-root-modern .sd-body.sd-body--responsive {
