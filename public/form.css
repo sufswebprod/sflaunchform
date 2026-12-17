@@ -9,36 +9,40 @@ body {
 }
 
 #surveyContainer {
+  padding: 4px 0 8px;
+}
+
+.sf-embedded #surveyContainer {
   padding: 0;
 }
 
-.sv-header,
-.sd-header {
+.sf-embedded .sv-header,
+.sf-embedded .sd-header {
   display: none;
 }
 
-.sd-root-modern .sd-body.sd-body--static,
-.sd-root-modern .sd-body.sd-body--responsive,
-.sd-root-modern .sd-dropdown,
-.sd-root-modern .sd-comment,
-.sd-root-modern .sd-text {
+.sf-embedded .sd-root-modern .sd-body.sd-body--static,
+.sf-embedded .sd-root-modern .sd-body.sd-body--responsive,
+.sf-embedded .sd-root-modern .sd-dropdown,
+.sf-embedded .sd-root-modern .sd-comment,
+.sf-embedded .sd-root-modern .sd-text {
   width: 100%;
   max-width: none;
 }
 
-.sd-root-modern .sd-body.sd-body--responsive {
+.sf-embedded .sd-root-modern .sd-body.sd-body--responsive {
   padding-top: 0;
   padding-bottom: 8px;
   gap: 16px;
   row-gap: 16px;
 }
 
-.sd-root-modern .sd-page.sd-body__page {
+.sf-embedded .sd-root-modern .sd-page.sd-body__page {
   gap: 16px;
   row-gap: 16px;
 }
 
-.sd-question__container {
+.sf-embedded .sd-question__container {
   row-gap: 8px;
 }
 

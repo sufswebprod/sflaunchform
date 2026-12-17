@@ -24,8 +24,12 @@ const ERRORS = {
   validation: "Please check the form and try again."
 };
 
+const embedded = window.parent !== window;
+if (embedded) document.documentElement.classList.add("sf-embedded");
+
 const surveyJson = {
-  widthMode: "responsive",
+  title: "Step Further Support Request",
+  description: "Our engagement center is currently closed. Please submit your question or issue below and our team will follow up with you.",
   showQuestionNumbers: "off",
   completeText: "Submit Ticket",
   completedHtml: "<h2>Thank you for reaching out.</h2><p>Your ticket has been received and our team will review it as soon as possible.</p>",
@@ -97,7 +101,7 @@ const surveyJson = {
           title: "Issue / Question Detail",
           isRequired: true,
           maxLength: 4000,
-          rows: 3,
+          rows: 5,
           autoGrow: true,
           placeholder: "Please describe your question or issue in detail..."
         },
@@ -116,8 +120,13 @@ Survey.settings.showMaxLengthIndicator = false;
 
 const survey = new Survey.Model(surveyJson);
 survey.focusFirstQuestionAutomatic = false;
+if (embedded) {
+  survey.widthMode = "responsive";
+  const issue = survey.getQuestionByName("issue_detail");
+  if (issue) issue.rows = 3;
+}
 survey.applyTheme({
-  isPanelless: true,
+  isPanelless: embedded,
   cssVariables: {
     "--sjs2-color-utility-surface-survey": "#ffffff",
     "--sjs2-base-unit-radius": "2px",
