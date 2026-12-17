@@ -10,7 +10,10 @@ const SUBMIT_URL = "/api/ticket";
 const PARENT_ORIGINS = [
   "https://stepupstepfurther.org",
   "https://www.stepupstepfurther.org",
-  "https://stepfurtherstg.wpenginepowered.com"
+  "https://stepfurtherstg.wpenginepowered.com",
+  "https://staging.stepupstepfurther.org",
+  "https://nationalta1stg.wpenginepowered.com",
+  "https://nationalta1stg.wpengine.com"
 ];
 
 const ERRORS = {
