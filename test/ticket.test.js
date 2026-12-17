@@ -4,7 +4,7 @@ import { buildZendeskTicket, referenceCode, validateTicket, windowStatus } from 
 
 function validInput(overrides = {}) {
   return {
-    persona: "Existing Donor",
+    persona: "Donor",
     category: "I have a question about donations",
     email: "ada@example.com",
     name: "Ada Lovelace",

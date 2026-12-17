@@ -25,19 +25,14 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 #### Persona (SF) — `50421928844685`
 - Parent / Guardian
 - Private School or Network
-- Public School, Charter School or District
-- Existing Donor
-- Existing Partner
-- Provider
-- Business
-- Civic or Tax Organization
-- Potential Donor
-- Potential Partner
+- Business/Non-Profit Partner
+- Donor
+- Current SUFS Provider or Potential Provider
 - Other
 
 #### Modified Category — `51061200865421`
 - I have a question about donations
-- I am having a technical issue
+- I am having a technical issue when making my donation
 - Something else
 
 ---
@@ -66,14 +61,9 @@ Use this schema to initialize the SurveyJS `Model`:
           "choices": [
             "Parent / Guardian",
             "Private School or Network",
-            "Public School, Charter School or District",
-            "Existing Donor",
-            "Existing Partner",
-            "Provider",
-            "Business",
-            "Civic or Tax Organization",
-            "Potential Donor",
-            "Potential Partner",
+            "Business/Non-Profit Partner",
+            "Donor",
+            "Current SUFS Provider or Potential Provider",
             "Other"
           ]
         },
@@ -84,7 +74,7 @@ Use this schema to initialize the SurveyJS `Model`:
           "isRequired": true,
           "choices": [
             "I have a question about donations",
-            "I am having a technical issue",
+            "I am having a technical issue when making my donation",
             "Something else"
           ]
         },
