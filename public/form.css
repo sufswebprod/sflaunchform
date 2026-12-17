@@ -9,7 +9,37 @@ body {
 }
 
 #surveyContainer {
-  padding: 4px 0 8px;
+  padding: 0;
+}
+
+.sv-header,
+.sd-header {
+  display: none;
+}
+
+.sd-root-modern .sd-body.sd-body--static,
+.sd-root-modern .sd-body.sd-body--responsive,
+.sd-root-modern .sd-dropdown,
+.sd-root-modern .sd-comment,
+.sd-root-modern .sd-text {
+  width: 100%;
+  max-width: none;
+}
+
+.sd-root-modern .sd-body.sd-body--responsive {
+  padding-top: 0;
+  padding-bottom: 8px;
+  gap: 16px;
+  row-gap: 16px;
+}
+
+.sd-root-modern .sd-page.sd-body__page {
+  gap: 16px;
+  row-gap: 16px;
+}
+
+.sd-question__container {
+  row-gap: 8px;
 }
 
 .sd-root-modern {

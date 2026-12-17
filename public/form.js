@@ -25,8 +25,7 @@ const ERRORS = {
 };
 
 const surveyJson = {
-  title: "Step Further Support Request",
-  description: "Our engagement center is currently closed. Please submit your question or issue below and our team will follow up with you.",
+  widthMode: "responsive",
   showQuestionNumbers: "off",
   completeText: "Submit Ticket",
   completedHtml: "<h2>Thank you for reaching out.</h2><p>Your ticket has been received and our team will review it as soon as possible.</p>",
@@ -98,7 +97,7 @@ const surveyJson = {
           title: "Issue / Question Detail",
           isRequired: true,
           maxLength: 4000,
-          rows: 5,
+          rows: 3,
           autoGrow: true,
           placeholder: "Please describe your question or issue in detail..."
         },
@@ -118,6 +117,7 @@ Survey.settings.showMaxLengthIndicator = false;
 const survey = new Survey.Model(surveyJson);
 survey.focusFirstQuestionAutomatic = false;
 survey.applyTheme({
+  isPanelless: true,
   cssVariables: {
     "--sjs2-color-utility-surface-survey": "#ffffff",
     "--sjs2-base-unit-radius": "2px",
