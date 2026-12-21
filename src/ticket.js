@@ -8,6 +8,10 @@ export const PERSONAS = [
   "Other"
 ];
 
+const PERSONA_VALUES = {
+  "Public School, Charter School or District": "public_school__charter_school_or_district"
+};
+
 export const CATEGORIES = [
   "I have a question about donations",
   "I am having a technical issue when making my donation",
@@ -101,7 +105,7 @@ export function windowStatus(now, config) {
 
 export function buildZendeskTicket(ticket, reference) {
   const customFields = [
-    { id: FIELDS.persona, value: ticket.persona },
+    { id: FIELDS.persona, value: PERSONA_VALUES[ticket.persona] || ticket.persona },
     { id: FIELDS.category, value: ticket.category },
     { id: FIELDS.email, value: ticket.email },
     { id: FIELDS.name, value: ticket.name }

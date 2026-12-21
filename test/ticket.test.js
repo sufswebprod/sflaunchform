@@ -49,6 +49,11 @@ test("rejects unknown persona and category values", () => {
 test("accepts the public school persona and rejects the retired district wording", () => {
   const accepted = validateTicket(validInput({ persona: "Public School, Charter School or District" }));
   assert.equal(accepted.ok, true);
+  const payload = buildZendeskTicket(accepted.ticket, "AB12CD34");
+  assert.equal(
+    payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,
+    "public_school__charter_school_or_district"
+  );
   const rejected = validateTicket(validInput({ persona: "District, Private School or Network" }));
   assert.equal(rejected.ok, false);
   assert.ok(rejected.fields.persona);

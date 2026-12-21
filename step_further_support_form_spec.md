@@ -24,7 +24,7 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 
 #### Persona - Temp (SF) — `51241683058445`
 - Parent / Guardian
-- Public School, Charter School or District
+- Public School, Charter School or District → `public_school__charter_school_or_district`
 - Private School or Network
 - Business/Non-Profit Partner
 - Donor
