@@ -24,7 +24,7 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 
 #### Persona (SF) — `50421928844685`
 - Parent / Guardian
-- Private School or Network
+- District, Private School or Network
 - Business/Non-Profit Partner
 - Donor
 - Current SUFS Provider or Potential Provider
@@ -60,7 +60,7 @@ Use this schema to initialize the SurveyJS `Model`:
           "placeholder": "Select your role...",
           "choices": [
             "Parent / Guardian",
-            "Private School or Network",
+            "District, Private School or Network",
             "Business/Non-Profit Partner",
             "Donor",
             "Current SUFS Provider or Potential Provider",

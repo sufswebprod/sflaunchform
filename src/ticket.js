@@ -1,6 +1,6 @@
 export const PERSONAS = [
   "Parent / Guardian",
-  "Private School or Network",
+  "District, Private School or Network",
   "Business/Non-Profit Partner",
   "Donor",
   "Current SUFS Provider or Potential Provider",
