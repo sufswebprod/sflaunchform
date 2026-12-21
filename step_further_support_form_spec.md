@@ -23,13 +23,13 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 ### Choice Lists
 
 #### Persona - Temp (SF) — `51241683058445`
-- Parent / Guardian
+- Parent / Guardian → `parent_/_guardian_temp`
 - Public School, Charter School or District → `public_school__charter_school_or_district`
-- Private School or Network
-- Business/Non-Profit Partner
-- Donor
-- Current SUFS Provider or Potential Provider
-- Other
+- Private School or Network → `private_school_or_network_temp`
+- Business/Non-Profit Partner → `business/non-profit_partner_temp`
+- Donor → `donor_temp`
+- Current SUFS Provider or Potential Provider → `current_sufs_provider_or_potential_provider`
+- Other → `other_temp`
 
 #### Modified Category — `51061200865421`
 - I have a question about donations

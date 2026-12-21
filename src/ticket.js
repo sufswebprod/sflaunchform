@@ -9,7 +9,13 @@ export const PERSONAS = [
 ];
 
 const PERSONA_VALUES = {
-  "Public School, Charter School or District": "public_school__charter_school_or_district"
+  "Parent / Guardian": "parent_/_guardian_temp",
+  "Public School, Charter School or District": "public_school__charter_school_or_district",
+  "Private School or Network": "private_school_or_network_temp",
+  "Business/Non-Profit Partner": "business/non-profit_partner_temp",
+  "Donor": "donor_temp",
+  "Current SUFS Provider or Potential Provider": "current_sufs_provider_or_potential_provider",
+  "Other": "other_temp"
 };
 
 export const CATEGORIES = [
@@ -105,7 +111,7 @@ export function windowStatus(now, config) {
 
 export function buildZendeskTicket(ticket, reference) {
   const customFields = [
-    { id: FIELDS.persona, value: PERSONA_VALUES[ticket.persona] || ticket.persona },
+    { id: FIELDS.persona, value: PERSONA_VALUES[ticket.persona] },
     { id: FIELDS.category, value: ticket.category },
     { id: FIELDS.email, value: ticket.email },
     { id: FIELDS.name, value: ticket.name }

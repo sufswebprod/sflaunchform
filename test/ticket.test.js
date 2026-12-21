@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildZendeskTicket, referenceCode, validateTicket, windowStatus } from "../src/ticket.js";
+import { PERSONAS, buildZendeskTicket, referenceCode, validateTicket, windowStatus } from "../src/ticket.js";
 
 function validInput(overrides = {}) {
   return {
@@ -25,6 +25,10 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.deepEqual(
     payload.ticket.custom_fields.map((field) => field.id),
     [51241683058445, 51061200865421, 18756752389389, 37766346577037]
+  );
+  assert.equal(
+    payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,
+    "donor_temp"
   );
 });
 
@@ -57,6 +61,28 @@ test("accepts the public school persona and rejects the retired district wording
   const rejected = validateTicket(validInput({ persona: "District, Private School or Network" }));
   assert.equal(rejected.ok, false);
   assert.ok(rejected.fields.persona);
+});
+
+test("maps every persona choice to its Zendesk tag", () => {
+  const tags = {
+    "Parent / Guardian": "parent_/_guardian_temp",
+    "Public School, Charter School or District": "public_school__charter_school_or_district",
+    "Private School or Network": "private_school_or_network_temp",
+    "Business/Non-Profit Partner": "business/non-profit_partner_temp",
+    "Donor": "donor_temp",
+    "Current SUFS Provider or Potential Provider": "current_sufs_provider_or_potential_provider",
+    "Other": "other_temp"
+  };
+  assert.deepEqual(PERSONAS, Object.keys(tags));
+  for (const persona of PERSONAS) {
+    const accepted = validateTicket(validInput({ persona }));
+    assert.equal(accepted.ok, true);
+    const payload = buildZendeskTicket(accepted.ticket, "AB12CD34");
+    assert.equal(
+      payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,
+      tags[persona]
+    );
+  }
 });
 
 test("rejects oversized issue text", () => {
