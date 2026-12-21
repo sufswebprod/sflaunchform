@@ -45,7 +45,8 @@ const surveyJson = {
           placeholder: "Select your role...",
           choices: [
             "Parent / Guardian",
-            "District, Private School or Network",
+            "Public School, Charter School or District",
+            "Private School or Network",
             "Business/Non-Profit Partner",
             "Donor",
             "Current SUFS Provider or Potential Provider",

@@ -24,7 +24,7 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.equal(payload.ticket.requester.email, "ada@example.com");
   assert.deepEqual(
     payload.ticket.custom_fields.map((field) => field.id),
-    [50421928844685, 51061200865421, 18756752389389, 37766346577037]
+    [51241683058445, 51061200865421, 18756752389389, 37766346577037]
   );
 });
 
@@ -44,6 +44,14 @@ test("rejects unknown persona and category values", () => {
   assert.equal(result.ok, false);
   assert.ok(result.fields.persona);
   assert.ok(result.fields.category);
+});
+
+test("accepts the public school persona and rejects the retired district wording", () => {
+  const accepted = validateTicket(validInput({ persona: "Public School, Charter School or District" }));
+  assert.equal(accepted.ok, true);
+  const rejected = validateTicket(validInput({ persona: "District, Private School or Network" }));
+  assert.equal(rejected.ok, false);
+  assert.ok(rejected.fields.persona);
 });
 
 test("rejects oversized issue text", () => {

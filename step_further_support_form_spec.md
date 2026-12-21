@@ -13,7 +13,7 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 
 | Field Name to Display | SurveyJS Field `name` | SurveyJS Type | Zendesk Field ID | Required |
 | :--- | :--- | :--- | :--- | :--- |
-| What is your role as it relates to this question or issue? | `persona` | `dropdown` | `50421928844685` | Yes |
+| What is your role as it relates to this question or issue? | `persona` | `dropdown` | `51241683058445` | Yes |
 | Which category best describes your type of issue or question? | `category` | `radiogroup` | `51061200865421` | Yes |
 | Email Address | `email` | `text` (`email`) | `18756752389389` | Yes |
 | Name | `name` | `text` | `37766346577037` | Yes |
@@ -22,9 +22,10 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 
 ### Choice Lists
 
-#### Persona (SF) — `50421928844685`
+#### Persona - Temp (SF) — `51241683058445`
 - Parent / Guardian
-- District, Private School or Network
+- Public School, Charter School or District
+- Private School or Network
 - Business/Non-Profit Partner
 - Donor
 - Current SUFS Provider or Potential Provider
@@ -60,7 +61,8 @@ Use this schema to initialize the SurveyJS `Model`:
           "placeholder": "Select your role...",
           "choices": [
             "Parent / Guardian",
-            "District, Private School or Network",
+            "Public School, Charter School or District",
+            "Private School or Network",
             "Business/Non-Profit Partner",
             "Donor",
             "Current SUFS Provider or Potential Provider",
@@ -131,7 +133,7 @@ When handling `survey.onComplete`, map the form data (`sender.data`) to Zendesk 
 ```json
 {
   "zendeskFieldMap": {
-    "persona": 50421928844685,
+    "persona": 51241683058445,
     "category": 51061200865421,
     "email": 18756752389389,
     "name": 37766346577037,

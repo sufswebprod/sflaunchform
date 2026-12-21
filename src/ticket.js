@@ -1,6 +1,7 @@
 export const PERSONAS = [
   "Parent / Guardian",
-  "District, Private School or Network",
+  "Public School, Charter School or District",
+  "Private School or Network",
   "Business/Non-Profit Partner",
   "Donor",
   "Current SUFS Provider or Potential Provider",
@@ -14,7 +15,7 @@ export const CATEGORIES = [
 ];
 
 const FIELDS = {
-  persona: 50421928844685,
+  persona: 51241683058445,
   category: 51061200865421,
   email: 18756752389389,
   name: 37766346577037,
