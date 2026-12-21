@@ -19,9 +19,8 @@
       }
     }
   ],
+  "keep_vars": true,
   "vars": {
-    "ZENDESK_SUBDOMAIN": "REPLACE_WITH_SUBDOMAIN",
-    "ZENDESK_API_EMAIL": "REPLACE_WITH_AGENT_EMAIL",
     "FORM_TIMEZONE": "America/New_York",
     "ENFORCE_WINDOW": "true",
     "WINDOW_START": "2027-01-01",

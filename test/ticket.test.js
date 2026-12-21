@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { PERSONAS, buildZendeskTicket, referenceCode, validateTicket, windowStatus } from "../src/ticket.js";
+import { CATEGORIES, PERSONAS, buildZendeskTicket, referenceCode, validateTicket, windowStatus } from "../src/ticket.js";
 
 function validInput(overrides = {}) {
   return {
@@ -29,6 +29,10 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.equal(
     payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,
     "donor_temp"
+  );
+  assert.equal(
+    payload.ticket.custom_fields.find((field) => field.id === 51061200865421).value,
+    "i_have_a_question_about_donations_temp"
   );
 });
 
@@ -81,6 +85,24 @@ test("maps every persona choice to its Zendesk tag", () => {
     assert.equal(
       payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,
       tags[persona]
+    );
+  }
+});
+
+test("maps every category choice to its Zendesk tag", () => {
+  const tags = {
+    "I have a question about donations": "i_have_a_question_about_donations_temp",
+    "I am having a technical issue when making my donation": "i_am_having_a_technical_issue_temp",
+    "Something else": "something_else_temp"
+  };
+  assert.deepEqual(CATEGORIES, Object.keys(tags));
+  for (const category of CATEGORIES) {
+    const accepted = validateTicket(validInput({ category }));
+    assert.equal(accepted.ok, true);
+    const payload = buildZendeskTicket(accepted.ticket, "AB12CD34");
+    assert.equal(
+      payload.ticket.custom_fields.find((field) => field.id === 51061200865421).value,
+      tags[category]
     );
   }
 });

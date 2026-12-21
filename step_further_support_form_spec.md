@@ -32,9 +32,9 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 - Other → `other_temp`
 
 #### Modified Category — `51061200865421`
-- I have a question about donations
-- I am having a technical issue when making my donation
-- Something else
+- I have a question about donations → `i_have_a_question_about_donations_temp`
+- I am having a technical issue when making my donation → `i_am_having_a_technical_issue_temp`
+- Something else → `something_else_temp`
 
 ---
 

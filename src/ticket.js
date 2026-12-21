@@ -24,6 +24,12 @@ export const CATEGORIES = [
   "Something else"
 ];
 
+const CATEGORY_VALUES = {
+  "I have a question about donations": "i_have_a_question_about_donations_temp",
+  "I am having a technical issue when making my donation": "i_am_having_a_technical_issue_temp",
+  "Something else": "something_else_temp"
+};
+
 const FIELDS = {
   persona: 51241683058445,
   category: 51061200865421,
@@ -112,7 +118,7 @@ export function windowStatus(now, config) {
 export function buildZendeskTicket(ticket, reference) {
   const customFields = [
     { id: FIELDS.persona, value: PERSONA_VALUES[ticket.persona] },
-    { id: FIELDS.category, value: ticket.category },
+    { id: FIELDS.category, value: CATEGORY_VALUES[ticket.category] },
     { id: FIELDS.email, value: ticket.email },
     { id: FIELDS.name, value: ticket.name }
   ];

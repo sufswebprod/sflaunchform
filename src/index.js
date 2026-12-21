@@ -29,6 +29,7 @@ function respond(request, started, status, body, details) {
     zendesk_status: details.zendesk_status,
     zendesk_error: details.zendesk_error,
     zendesk_detail_keys: details.zendesk_detail_keys,
+    config_problem: details.config_problem,
     zendesk_field_ids: details.zendesk_field_ids,
     ticket_id: details.ticket_id,
     turnstile_errors: details.turnstile_errors
@@ -43,12 +44,11 @@ function turnstileEnabled(env) {
 }
 
 function configProblem(env) {
-  if (!env.ZENDESK_API_TOKEN) return "secrets";
+  if (!env.ZENDESK_CLIENT_ID || !env.ZENDESK_CLIENT_SECRET) return "secrets";
   if (turnstileEnabled(env) && !env.TURNSTILE_SECRET_KEY) return "secrets";
   if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(env.ZENDESK_SUBDOMAIN || "")) {
     return "subdomain";
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.ZENDESK_API_EMAIL || "")) return "email";
   return "";
 }
 
@@ -99,13 +99,50 @@ async function zendeskError(response) {
   };
 }
 
+async function getZendeskAccessToken(env) {
+  const response = await fetch(`https://${env.ZENDESK_SUBDOMAIN}.zendesk.com/oauth/tokens`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json"
+    },
+    body: JSON.stringify({
+      grant_type: "client_credentials",
+      client_id: env.ZENDESK_CLIENT_ID,
+      client_secret: env.ZENDESK_CLIENT_SECRET,
+      scope: "tickets:write"
+    })
+  });
+  if (!response.ok) {
+    const failure = await zendeskError(response);
+    return {
+      ok: false,
+      status: response.status,
+      error: failure.error,
+      detail_keys: failure.detail_keys
+    };
+  }
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    return { ok: false, status: response.status, error: "non_json" };
+  }
+  if (!data || typeof data.access_token !== "string" || !data.access_token) {
+    return { ok: false, status: response.status, error: "missing_token" };
+  }
+  return { ok: true, access_token: data.access_token };
+}
+
 async function createZendeskTicket(env, ticket, reference) {
+  const token = await getZendeskAccessToken(env);
+  if (!token.ok) return token;
+
   const payload = buildZendeskTicket(ticket, reference);
-  const credentials = btoa(`${env.ZENDESK_API_EMAIL}/token:${env.ZENDESK_API_TOKEN}`);
   const response = await fetch(`https://${env.ZENDESK_SUBDOMAIN}.zendesk.com/api/v2/tickets.json`, {
     method: "POST",
     headers: {
-      authorization: `Basic ${credentials}`,
+      authorization: `Bearer ${token.access_token}`,
       "content-type": "application/json",
       accept: "application/json"
     },
@@ -211,9 +248,11 @@ export default {
       });
     }
 
-    if (configProblem(env)) {
+    const problem = configProblem(env);
+    if (problem) {
       return respond(request, started, 503, { ok: false, error: "unavailable" }, {
         outcome: "unavailable",
+        config_problem: problem,
         ...context
       });
     }
