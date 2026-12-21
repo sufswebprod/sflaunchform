@@ -38,6 +38,8 @@ const FIELDS = {
   phone: 16514966016781
 };
 
+const GROUP_ID = 51241829732493;
+
 const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 export function referenceCode(bytes) {
@@ -129,6 +131,7 @@ export function buildZendeskTicket(ticket, reference) {
       subject: `Support request: ${ticket.category}`,
       requester: { name: ticket.name, email: ticket.email },
       comment: { body: `Reference: ${reference}\n\n${ticket.issue_detail}` },
+      group_id: GROUP_ID,
       custom_fields: customFields
     }
   };

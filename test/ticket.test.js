@@ -22,6 +22,7 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.equal(payload.ticket.comment.body.startsWith("Reference: AB12CD34\n\n"), true);
   assert.equal(payload.ticket.comment.html_body, undefined);
   assert.equal(payload.ticket.requester.email, "ada@example.com");
+  assert.equal(payload.ticket.group_id, 51241829732493);
   assert.deepEqual(
     payload.ticket.custom_fields.map((field) => field.id),
     [51241683058445, 51061200865421, 18756752389389, 37766346577037]
