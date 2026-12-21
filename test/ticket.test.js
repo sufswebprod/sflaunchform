@@ -22,10 +22,18 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.equal(payload.ticket.comment.body.startsWith("Reference: AB12CD34\n\n"), true);
   assert.equal(payload.ticket.comment.html_body, undefined);
   assert.equal(payload.ticket.requester.email, "ada@example.com");
+  assert.equal(payload.ticket.subject, "Step Further Support Request");
+  assert.equal(payload.ticket.ticket_form_id, 50430074735373);
   assert.equal(payload.ticket.group_id, 51241829732493);
+  assert.equal(payload.ticket.brand_id, 50599659703181);
+  assert.deepEqual(payload.ticket.tags, ["webform"]);
   assert.deepEqual(
     payload.ticket.custom_fields.map((field) => field.id),
-    [51241683058445, 51061200865421, 18756752389389, 37766346577037]
+    [51241683058445, 51061200865421, 18756752389389, 37766346577037, 29724099515917]
+  );
+  assert.equal(
+    payload.ticket.custom_fields.find((field) => field.id === 29724099515917).value,
+    "27/28"
   );
   assert.equal(
     payload.ticket.custom_fields.find((field) => field.id === 51241683058445).value,

@@ -35,10 +35,15 @@ const FIELDS = {
   category: 51061200865421,
   email: 18756752389389,
   name: 37766346577037,
-  phone: 16514966016781
+  phone: 16514966016781,
+  schoolYear: 29724099515917
 };
 
 const GROUP_ID = 51241829732493;
+const TICKET_FORM_ID = 50430074735373;
+const BRAND_ID = 50599659703181;
+const SCHOOL_YEAR = "27/28";
+const TAGS = ["webform"];
 
 const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
@@ -122,16 +127,20 @@ export function buildZendeskTicket(ticket, reference) {
     { id: FIELDS.persona, value: PERSONA_VALUES[ticket.persona] },
     { id: FIELDS.category, value: CATEGORY_VALUES[ticket.category] },
     { id: FIELDS.email, value: ticket.email },
-    { id: FIELDS.name, value: ticket.name }
+    { id: FIELDS.name, value: ticket.name },
+    { id: FIELDS.schoolYear, value: SCHOOL_YEAR }
   ];
   if (ticket.phone) customFields.push({ id: FIELDS.phone, value: ticket.phone });
 
   return {
     ticket: {
-      subject: `Support request: ${ticket.category}`,
+      subject: "Step Further Support Request",
       requester: { name: ticket.name, email: ticket.email },
       comment: { body: `Reference: ${reference}\n\n${ticket.issue_detail}` },
+      ticket_form_id: TICKET_FORM_ID,
       group_id: GROUP_ID,
+      brand_id: BRAND_ID,
+      tags: TAGS,
       custom_fields: customFields
     }
   };
@@ -142,5 +151,6 @@ export const ZENDESK_FIELD_IDS = [
   FIELDS.category,
   FIELDS.email,
   FIELDS.name,
-  FIELDS.phone
+  FIELDS.phone,
+  FIELDS.schoolYear
 ];
