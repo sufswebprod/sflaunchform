@@ -27,7 +27,6 @@ body {
 .sf-embedded .sd-root-modern .sd-body__page,
 .sf-embedded .sd-root-modern .sd-page,
 .sf-embedded .sd-root-modern .sd-row,
-.sf-embedded .sd-root-modern .sd-question,
 .sf-embedded .sd-root-modern .sd-question__content,
 .sf-embedded .sd-root-modern .sd-formbox,
 .sf-embedded .sd-root-modern .sd-formbox__input,
@@ -37,6 +36,17 @@ body {
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
+}
+
+.sf-embedded .sd-root-modern .sd-question {
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+.sf-embedded .sd-root-modern .sd-row--multiple > .sd-question,
+.sf-embedded .sd-root-modern .sd-row--multiple > .sd-row__question {
+  flex: 1 1 0;
+  width: auto !important;
 }
 
 .sf-embedded .sd-root-modern .sd-body.sd-body--responsive {

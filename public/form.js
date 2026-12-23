@@ -1,7 +1,7 @@
 // Step Further holiday support form.
 // Set the Turnstile site key before launch. The secret stays on the Worker.
 // POST /api/ticket JSON:
-//   { persona, category, email, name, phone?, issue_detail, "cf-turnstile-response" }
+//   { persona, category, email, first_name, last_name, phone?, issue_detail, "cf-turnstile-response" }
 // Success: { "ok": true, "reference": "..." }
 // Failure: { "ok": false, "error": "validation|verify|rate_limited|unavailable|closed", "fields": { "email": "..." } }
 
@@ -81,11 +81,20 @@ const surveyJson = {
         },
         {
           type: "text",
-          name: "name",
-          title: "Name",
+          name: "first_name",
+          title: "First Name",
           isRequired: true,
-          maxLength: 120,
-          autocomplete: "name"
+          maxLength: 60,
+          autocomplete: "given-name"
+        },
+        {
+          type: "text",
+          name: "last_name",
+          title: "Last Name",
+          isRequired: true,
+          maxLength: 60,
+          autocomplete: "family-name",
+          startWithNewLine: false
         },
         {
           type: "text",

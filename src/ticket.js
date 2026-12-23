@@ -72,7 +72,8 @@ export function validateTicket(input) {
   const persona = typeof input.persona === "string" ? cleanText(input.persona) : "";
   const category = typeof input.category === "string" ? cleanText(input.category) : "";
   const email = typeof input.email === "string" ? cleanText(input.email) : "";
-  const name = typeof input.name === "string" ? cleanText(input.name) : "";
+  const firstName = typeof input.first_name === "string" ? cleanText(input.first_name) : "";
+  const lastName = typeof input.last_name === "string" ? cleanText(input.last_name) : "";
   const phoneRaw = typeof input.phone === "string" ? cleanText(input.phone) : "";
   const issue = typeof input.issue_detail === "string" ? cleanText(input.issue_detail) : "";
 
@@ -81,7 +82,8 @@ export function validateTicket(input) {
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     field(fields, "email", "Enter a valid email address.");
   }
-  if (!name || name.length > 120) field(fields, "name", "Enter your name.");
+  if (!firstName || firstName.length > 60) field(fields, "first_name", "Enter your first name.");
+  if (!lastName || lastName.length > 60) field(fields, "last_name", "Enter your last name.");
   if (phoneRaw && (phoneRaw.length > 30 || !/^[0-9+\-().\s]+$/.test(phoneRaw))) {
     field(fields, "phone", "Enter a valid phone number.");
   }
@@ -97,7 +99,9 @@ export function validateTicket(input) {
       persona,
       category,
       email,
-      name,
+      first_name: firstName,
+      last_name: lastName,
+      name: `${firstName} ${lastName}`,
       phone: phoneRaw,
       issue_detail: issue
     }

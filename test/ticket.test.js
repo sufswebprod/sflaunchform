@@ -7,7 +7,8 @@ function validInput(overrides = {}) {
     persona: "Donor",
     category: "I have a question about donations",
     email: "ada@example.com",
-    name: "Ada Lovelace",
+    first_name: "Ada",
+    last_name: "Lovelace",
     phone: "555-0100",
     issue_detail: "The donation page will not load.",
     ...overrides
@@ -22,6 +23,11 @@ test("accepts a complete ticket and drops an empty phone", () => {
   assert.equal(payload.ticket.comment.body.startsWith("Reference: AB12CD34\n\n"), true);
   assert.equal(payload.ticket.comment.html_body, undefined);
   assert.equal(payload.ticket.requester.email, "ada@example.com");
+  assert.equal(payload.ticket.requester.name, "Ada Lovelace");
+  assert.equal(
+    payload.ticket.custom_fields.find((field) => field.id === 37766346577037).value,
+    "Ada Lovelace"
+  );
   assert.equal(payload.ticket.subject, "Step Further Support Request");
   assert.equal(payload.ticket.ticket_form_id, 50430074735373);
   assert.equal(payload.ticket.group_id, 51241829732493);
@@ -54,6 +60,13 @@ test("keeps a phone number and rejects an invalid one", () => {
   const rejected = validateTicket(validInput({ phone: "call me maybe" }));
   assert.equal(rejected.ok, false);
   assert.equal(rejected.fields.phone, "Enter a valid phone number.");
+});
+
+test("requires a first name and a last name", () => {
+  const result = validateTicket(validInput({ first_name: "  ", last_name: "" }));
+  assert.equal(result.ok, false);
+  assert.equal(result.fields.first_name, "Enter your first name.");
+  assert.equal(result.fields.last_name, "Enter your last name.");
 });
 
 test("rejects unknown persona and category values", () => {

@@ -16,7 +16,8 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 | What is your role as it relates to this question or issue? | `persona` | `dropdown` | `51241683058445` | Yes |
 | Which category best describes your type of issue or question? | `category` | `radiogroup` | `51061200865421` | Yes |
 | Email Address | `email` | `text` (`email`) | `18756752389389` | Yes |
-| Name | `name` | `text` | `37766346577037` | Yes |
+| First Name | `first_name` | `text` | Combined into `37766346577037` | Yes |
+| Last Name | `last_name` | `text` | Combined into `37766346577037` | Yes |
 | Phone Number | `phone` | `text` (`tel`) | `16514966016781` | No *(confirm if required)* |
 | Issue / Question Detail | `issue_detail` | `comment` | Open Text *(Ticket Description)* | Yes |
 
@@ -96,10 +97,18 @@ Use this schema to initialize the SurveyJS `Model`:
         },
         {
           "type": "text",
-          "name": "name",
-          "title": "Name",
+          "name": "first_name",
+          "title": "First Name",
           "isRequired": true,
-          "autocomplete": "name"
+          "autocomplete": "given-name"
+        },
+        {
+          "type": "text",
+          "name": "last_name",
+          "title": "Last Name",
+          "isRequired": true,
+          "autocomplete": "family-name",
+          "startWithNewLine": false
         },
         {
           "type": "text",
@@ -136,7 +145,8 @@ When handling `survey.onComplete`, map the form data (`sender.data`) to Zendesk 
     "persona": 51241683058445,
     "category": 51061200865421,
     "email": 18756752389389,
-    "name": 37766346577037,
+    "first_name": 37766346577037,
+    "last_name": 37766346577037,
     "phone": 16514966016781,
     "issue_detail": "description"
   }
