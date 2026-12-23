@@ -21,6 +21,8 @@ When **Step Further** donations open on **January 1, 2027**, the engagement cent
 | Phone Number | `phone` | `text` (`tel`) | `16514966016781` | No *(confirm if required)* |
 | Issue / Question Detail | `issue_detail` | `comment` | Open Text *(Ticket Description)* | Yes |
 
+The form can display these labels in English or Spanish. Persona and category submissions still use the English values below, so Zendesk tags stay the same.
+
 ### Choice Lists
 
 #### Persona - Temp (SF) — `51241683058445`

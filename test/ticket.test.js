@@ -76,6 +76,13 @@ test("rejects unknown persona and category values", () => {
   assert.ok(result.fields.category);
 });
 
+test("rejects Spanish persona and category labels", () => {
+  const result = validateTicket(validInput({ persona: "Donante", category: "Algo más" }));
+  assert.equal(result.ok, false);
+  assert.ok(result.fields.persona);
+  assert.ok(result.fields.category);
+});
+
 test("accepts the public school persona and rejects the retired district wording", () => {
   const accepted = validateTicket(validInput({ persona: "Public School, Charter School or District" }));
   assert.equal(accepted.ok, true);

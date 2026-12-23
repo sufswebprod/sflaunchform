@@ -7,13 +7,34 @@
 <script>
 (function () {
   var frame = document.getElementById("sf-support-frame");
-  var allowed = {
-    "https://REPLACE_WITH_WORKER_ORIGIN": true
-  };
+  var workerOrigin = "https://REPLACE_WITH_WORKER_ORIGIN";
+  var allowed = {};
+  allowed[workerOrigin] = true;
+
+  function pageLang() {
+    var lang = String(document.documentElement.lang || "").toLowerCase();
+    var path = String(location.pathname || "").toLowerCase();
+    if (lang.indexOf("es") === 0 || path.indexOf("/es-419") === 0 || path.indexOf("/es/") === 0 || path === "/es") {
+      return "es";
+    }
+    return "en";
+  }
+
+  function formSrc() {
+    return workerOrigin + "/?lang=" + pageLang();
+  }
+
+  frame.src = formSrc();
+  frame.title = pageLang() === "es" ? "Solicitud de soporte de Step Further" : "Step Further support request";
 
   window.addEventListener("message", function (event) {
     if (!allowed[event.origin]) return;
-    if (!event.data || event.data.type !== "sf-form-height") return;
+    if (!event.data) return;
+    if (event.data.type === "sf-form-ready") {
+      frame.contentWindow.postMessage({ type: "sf-form-lang", lang: pageLang() }, workerOrigin);
+      return;
+    }
+    if (event.data.type !== "sf-form-height") return;
     var height = Number(event.data.height);
     if (!height || height < 240 || height > 8000) return;
     frame.style.height = Math.ceil(height) + "px";
